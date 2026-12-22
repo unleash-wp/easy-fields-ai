@@ -32,6 +32,8 @@ Help the user step by step, one step per message. The same with other setups, fo
 }
 ```
 
+Use the settings of the user account, not a file in the project such as `.mcp.json` or `.cursor/mcp.json`: a project file can end up in a repository. Do not open, print or edit the file once the password is in it. The address must start with `https://`, except for a site on the user's own computer. If the password was shown in the chat or committed, tell the user to revoke it under **Users → Profile** and create a new one.
+
 5. Restart the app and list the abilities of the site. Names that start with `easy-fields/` mean it works.
 
 MCP Adapter shows three tools: one lists abilities, one describes one, one runs one. Run `easy-fields/describe-site` through the last one.

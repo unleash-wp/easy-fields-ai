@@ -7,7 +7,7 @@
     "name": "UnleashWP",
     "url": "https://www.unleash-wp.com"
   },
-  "homepage": "https://support.unleash-wp.com/en/guides/easy-fields/introduction",
+  "homepage": "https://www.unleash-wp.com/en/plugins/easy-fields/",
   "repository": "https://github.com/unleash-wp/easy-fields-ai",
   "license": "GPL-2.0-or-later",
   "keywords": [
@@ -29,13 +29,15 @@
           "Build WordPress pages as drafts",
           "Write WordPress blocks in PHP"
         ],
-        "websiteURL": "https://support.unleash-wp.com/en/guides/easy-fields/introduction",
+        "websiteURL": "https://www.unleash-wp.com/en/plugins/easy-fields/",
         "supportURL": "https://www.unleash-wp.com/en/contact/?topic=support",
         "privacyPolicyURL": "https://www.unleash-wp.com/en/privacy-policy/",
+        "brandColor": "#162949",
+        "brandColorDark": "#FFCD3A",
         "defaultPrompt": [
-          "Build a website for my flower shop with Easy Fields. I have never used WordPress.",
-          "Make a block \"Service\" with Easy Fields: image, title, text and a link.",
-          "Add an options page \"Company\" with phone, email and opening hours."
+          "Build a website for my coffee bar with Easy Fields. Dark, warm, big photos, bold headlines. Show me your plan first.",
+          "Make a team section with Easy Fields: photo, name, role and a link for each person.",
+          "Add an image and a link to my existing block. Do not rebuild it, and keep what is in my posts."
         ],
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/icon.png"

@@ -1,0 +1,101 @@
+# The blocks folder, a shortcut
+
+A block can also be a folder. It registers itself, so it needs no `block.json` and no `register_block_type()`. Use this when the project already does, or the user asks for it.
+
+```
+<theme>/blocks/<slug>/block.php   returns the block args with `easy_fields`
+<theme>/blocks/<slug>/render.php  renders with core's $attributes, $content, $block
+```
+
+- Put it in the active theme (a child theme wins). For a plugin add the folder: `add_filter( 'easy_fields_block_folders', fn( $dirs ) => array_merge( $dirs, array( __DIR__ . '/blocks' ) ) );`
+- Set `name` (`acme/card`), else the namespace is the parent theme's folder.
+- `return` the array last: not in both branches of an `if`, no function after it. Else nothing loads.
+- Do not set `autoRegister`: Easy Fields does.
+- CSS of one block: `'style' => 'file:./style.css'`.
+- Do not register the same name with your own `register_block_type()` too: one of the two is refused.
+- Without Easy Fields a folder block shows nothing and keeps its values.
+- Check with `wp easy-fields check wp-content/themes/<theme>/blocks/<slug>`.
+
+## Examples
+
+`blocks/card/block.php`
+
+```php
+<?php
+// Card: an image and a title that links.
+
+return array(
+	'name'        => 'acme/card',
+	'title'       => 'Card',
+	'category'    => 'design',
+	'easy_fields' => array(
+		'image' => array( 'type' => 'image', 'label' => 'Image', 'size' => 'medium' ),
+		'title' => array( 'type' => 'string', 'label' => 'Title' ),
+		'url'   => array( 'type' => 'link', 'label' => 'Link' ),
+	),
+);
+```
+
+`blocks/card/render.php`
+
+```php
+<?php
+defined( 'ABSPATH' ) || exit;
+
+$acme_title = (string) easy_fields_get( 'title', $block );
+$acme_url   = esc_url( (string) easy_fields_get( 'url', $block ) );
+?>
+<div <?php echo get_block_wrapper_attributes(); ?>>
+	<?php echo easy_fields_get( 'image', $block, array( 'html' => true ) ); ?>
+	<?php if ( '' !== $acme_title ) : ?>
+		<h3>
+			<?php if ( '' !== $acme_url ) : ?>
+				<a href="<?php echo $acme_url; ?>"><?php echo esc_html( $acme_title ); ?></a>
+			<?php else : ?>
+				<?php echo esc_html( $acme_title ); ?>
+			<?php endif; ?>
+		</h3>
+	<?php endif; ?>
+</div>
+```
+
+`blocks/cta/block.php`
+
+```php
+<?php
+// Call to action: the button link shows only while "Show button" is on.
+
+$acme_when_on = array( array( array( 'field' => 'show_button', 'operator' => '==', 'value' => '1' ) ) );
+
+return array(
+	'name'        => 'acme/cta',
+	'title'       => 'Call to action',
+	'category'    => 'design',
+	'easy_fields' => array(
+		'heading'     => array( 'type' => 'string', 'label' => 'Heading' ),
+		'show_button' => array( 'type' => 'true_false', 'label' => 'Show button' ),
+		'button_url'  => array( 'type' => 'link', 'label' => 'Button link', 'with_title' => true, 'conditions' => $acme_when_on ),
+	),
+);
+```
+
+`blocks/cta/render.php`
+
+```php
+<?php
+defined( 'ABSPATH' ) || exit;
+
+$acme_link = (array) easy_fields_get( 'button_url', $block, array( 'format' => 'array' ) );
+$acme_text = (string) ( $acme_link['title'] ?? '' );
+$acme_url  = esc_url( (string) ( $acme_link['url'] ?? '' ) );
+$acme_tab  = '_blank' === ( $acme_link['target'] ?? '' ) ? ' target="_blank" rel="noopener"' : '';
+// Conditions only hide fields in the editor; switch and link text decide the output.
+$acme_show = easy_fields_get( 'show_button', $block ) && '' !== $acme_text && '' !== $acme_url;
+?>
+<div <?php echo get_block_wrapper_attributes(); ?>>
+	<h2><?php echo esc_html( (string) easy_fields_get( 'heading', $block ) ); ?></h2>
+	<?php if ( $acme_show ) : ?>
+		<a class="wp-element-button" href="<?php echo $acme_url; ?>"<?php echo $acme_tab; ?>><?php echo esc_html( $acme_text ); ?></a>
+	<?php endif; ?>
+</div>
+```
