@@ -78,6 +78,20 @@ A PHP-only block with a title, then a picture and a link added:
 
 ```php
 <?php
+function acme_render_notice( $attributes, $content, $block ) {
+	$has   = function_exists( 'easy_fields_get' );
+	$photo = $has ? (string) easy_fields_get( 'photo', $block, array( 'html' => true ) ) : '';
+	$more  = $has ? esc_url( (string) easy_fields_get( 'more', $block ) ) : '';
+
+	return sprintf(
+		'<div %1$s>%2$s<p>%3$s</p>%4$s</div>',
+		get_block_wrapper_attributes(),
+		$photo,
+		esc_html( $attributes['title'] ),
+		'' === $more ? '' : '<a href="' . $more . '">Read more</a>'
+	);
+}
+
 add_action(
 	'init',
 	static function () {
@@ -93,19 +107,7 @@ add_action(
 					'photo' => array( 'type' => 'image', 'label' => 'Photo' ),
 					'more'  => array( 'type' => 'link', 'label' => 'More link' ),
 				),
-				'render_callback' => static function ( $attributes, $content, $block ) {
-					$has   = function_exists( 'easy_fields_get' );
-					$photo = $has ? (string) easy_fields_get( 'photo', $block, array( 'html' => true ) ) : '';
-					$more  = $has ? esc_url( (string) easy_fields_get( 'more', $block ) ) : '';
-
-					return sprintf(
-						'<div %1$s>%2$s<p>%3$s</p>%4$s</div>',
-						get_block_wrapper_attributes(),
-						$photo,
-						esc_html( $attributes['title'] ),
-						'' === $more ? '' : '<a href="' . $more . '">Read more</a>'
-					);
-				},
+				'render_callback' => 'acme_render_notice',
 			)
 		);
 	}

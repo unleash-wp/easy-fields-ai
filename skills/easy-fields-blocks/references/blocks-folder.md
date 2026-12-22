@@ -1,6 +1,6 @@
-# The blocks folder, a shortcut
+# One folder per block
 
-A block can also be a folder. It registers itself, so it needs no `block.json` and no `register_block_type()`. Use this when the project already does, or the user asks for it.
+A block can also be a folder. It registers itself, so it needs no `block.json` and no `register_block_type()`. This is optional: `register_block_type()` with a named callback does the same. The folder suits a new project with several blocks, so each output has its own file.
 
 ```
 <theme>/blocks/<slug>/block.php   returns the block args with `easy_fields`

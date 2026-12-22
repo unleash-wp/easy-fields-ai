@@ -38,4 +38,45 @@ if ( function_exists( 'easy_fields_get_option' ) ) {
 }
 ```
 
-A page with another `post_id`: `easy_fields_get_option( 'phone', 'footer' )`.
+To show the values on every page, such as the address in the footer, register a block with no fields of its own. It needs `autoRegister`, or the editor does not know it:
+
+```php
+function acme_render_contact() {
+	if ( ! function_exists( 'easy_fields_get_option' ) ) {
+		return '';
+	}
+	return sprintf( '<div %1$s>%2$s</div>', get_block_wrapper_attributes(), esc_html( (string) easy_fields_get_option( 'phone' ) ) );
+}
+
+add_action(
+	'init',
+	static function () {
+		register_block_type(
+			'acme/contact',
+			array(
+				'title'           => 'Contact',
+				'supports'        => array( 'autoRegister' => true ),
+				'render_callback' => 'acme_render_contact',
+			)
+		);
+	}
+);
+```
+
+Put `<!-- wp:acme/contact /-->` into `parts/footer.html`.
+
+## Starter content
+
+Fill a page from code with `easy_fields_update_option()`, not with `update_option()`: it checks and stores the value as the page does. The page and its fields must be registered in the same request, so run it after `init`, for example with `wp eval-file seed.php`:
+
+```php
+<?php
+$saved = easy_fields_update_option( 'phone', '+41 44 000 00 00' );
+if ( is_wp_error( $saved ) ) {
+	echo $saved->get_error_message();
+}
+```
+
+It returns `true` or a `WP_Error`. It asks for no capability, so never pass it a visitor's input unchecked.
+
+A page with another `post_id`: `easy_fields_get_option( 'phone', 'footer' )` and `easy_fields_update_option( 'phone', $value, 'footer' )`.

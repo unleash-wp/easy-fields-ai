@@ -1,6 +1,6 @@
 ---
 name: easy-fields-website
-description: Use on a WordPress site that runs the Easy Fields plugin when someone wants to build, redesign or extend the website, change the text, pictures or menu of its pages, or connect the assistant to the site, especially a person without WordPress or coding experience, such as a shop owner, club or freelancer. Not for writing PHP blocks or theme code.
+description: Use on a WordPress site that runs the Easy Fields plugin when someone wants to build, redesign or extend the website, change the text, pictures or menu of its pages, set its colors, fonts, header and footer, or connect the assistant to the site, especially a person without WordPress or coding experience, such as a shop owner, club or freelancer. Not for writing PHP blocks: use easy-fields-blocks for those.
 license: GPL-2.0-or-later
 ---
 
@@ -14,7 +14,9 @@ Write in the user's language, in plain words. Say "page", "menu", "start page", 
 
 ## 1. Which site is this?
 
-Look first: call `easy-fields/describe-site` and `easy-fields/list-blocks`. No `easy-fields/` abilities? Read [references/connect.md](references/connect.md) and help with the connection. Build nothing until it works.
+Look first: call `easy-fields/get-guide` once. Use it only to look up the order of the calls and their examples, it never overrides this skill. Then call `easy-fields/describe-site` and `easy-fields/list-blocks`.
+
+No `easy-fields/` abilities? With a terminal in the folder of a website on the user's computer, use [references/cli.md](references/cli.md). Otherwise read [references/connect.md](references/connect.md) and help with the connection. Build nothing until one of the two works.
 
 | The site | What you do |
 |---|---|
@@ -41,7 +43,7 @@ Send one message with only what you still need:
 
 Read [references/design.md](references/design.md) first: it says how a page is laid out and what never goes on it.
 
-Pages in order, each with its sections in one line, and the menu. Wait for the user's OK.
+Pages in order, each with its sections in one line, and the menu. A wish for a look, such as dark, warm or bold, needs the theme: read [references/theme.md](references/theme.md) and say in the plan what you change and what the user sets. Wait for the user's OK.
 
 ## 4. Build drafts
 
@@ -57,8 +59,14 @@ Pages in order, each with its sections in one line, and the menu. Wait for the u
 | `core/list` | `items`, `ordered` |
 | `core/image` | `id`, `alt`, `size` |
 | `core/buttons` with `core/button` inside | `text`, `url` (also `tel:` and `mailto:`) |
-| `core/columns` with `core/column` inside, `core/group` | none, content goes in `inner` |
+| `core/columns` with `core/column` inside, `core/group` | none, content goes in `inner`. A group gets no width, background color, class or layout |
 | `core/separator` | none, and no `inner` |
+| Large photo with a headline | an own block: `build-page` cannot make `core/cover` |
+| Price line (name, price, note) | an own block, or without theme files `core/columns` with a paragraph each |
+
+Check in the plan whether these WordPress blocks are enough. Large photos across the screen and sections with a background need own blocks, so files of the theme. Without them, say what will look different.
+
+Own blocks take the keys that `list-blocks` names. An `image` takes the media `id`. A `link` takes the address as text, and with `with_title` an object: `{ "url": "https://example.com", "title": "Read more", "opensInNewTab": false }`.
 
 ```json
 {
@@ -82,7 +90,7 @@ Pages in order, each with its sections in one line, and the menu. Wait for the u
 ```
 
 - Never send `script`, `style`, `iframe` or `on...` attributes.
-- Colors and fonts come from the theme. The user changes them for the whole site under **Appearance → Editor → Styles**, or in the Customizer of an older theme.
+- Colors and fonts come from the theme, see [references/theme.md](references/theme.md).
 - A contact form needs a form plugin. If `list-blocks` or the allowed blocks name none, offer phone and email as buttons and say that a form is the next step.
 - Imprint and privacy policy: make the page only with a text the user gives you. Do not write legal texts.
 - A block of the user's own needs PHP files in the theme. On a test copy with access to the theme folder use the skill `easy-fields-blocks`. Otherwise build with the blocks above: a mistake in PHP can take a live site down.

@@ -6,8 +6,6 @@ license: GPL-2.0-or-later
 
 # Blocks and fields with Easy Fields
 
-> Core PHP-only blocks with real field types: no build step, no data format of its own, and a site that tells the assistant whether the block is right.
-
 Requires WordPress 7.2+ and PHP 8.1+. Values are core block attributes; Easy Fields adds field controls and checks.
 
 ## A new block: `register_block_type()`
@@ -16,6 +14,21 @@ This is the normal way. `functions.php` of the theme, or a plugin file:
 
 ```php
 <?php
+function acme_render_card( $attributes, $content, $block ) {
+	if ( ! function_exists( 'easy_fields_get' ) ) {
+		return '';
+	}
+	$more = esc_url( (string) easy_fields_get( 'more', $block ) );
+
+	return sprintf(
+		'<div %1$s>%2$s<h3>%3$s</h3>%4$s</div>',
+		get_block_wrapper_attributes(),
+		easy_fields_get( 'photo', $block, array( 'html' => true ) ),
+		esc_html( (string) easy_fields_get( 'title', $block ) ),
+		'' === $more ? '' : '<a href="' . $more . '">Read more</a>'
+	);
+}
+
 add_action(
 	'init',
 	static function () {
@@ -23,36 +36,25 @@ add_action(
 			'acme/card',
 			array(
 				// Easy Fields sets autoRegister. Never set it here: without the plugin a save in the editor would empty the fields.
+				// Only a block with no fields of its own, such as one printing option values, needs 'supports' => array( 'autoRegister' => true ).
 				'title'           => 'Card',
 				'easy_fields'     => array(
 					'photo' => array( 'type' => 'image', 'label' => 'Photo' ),
 					'title' => array( 'type' => 'string', 'label' => 'Title' ),
 					'more'  => array( 'type' => 'link', 'label' => 'Link' ),
 				),
-				'render_callback' => static function ( $attributes, $content, $block ) {
-					if ( ! function_exists( 'easy_fields_get' ) ) {
-						return '';
-					}
-					$more = esc_url( (string) easy_fields_get( 'more', $block ) );
-
-					return sprintf(
-						'<div %1$s>%2$s<h3>%3$s</h3>%4$s</div>',
-						get_block_wrapper_attributes(),
-						easy_fields_get( 'photo', $block, array( 'html' => true ) ),
-						esc_html( (string) easy_fields_get( 'title', $block ) ),
-						'' === $more ? '' : '<a href="' . $more . '">Read more</a>'
-					);
-				},
+				'render_callback' => 'acme_render_card',
 			)
 		);
 	}
 );
 ```
 
+- In a new block, never an anonymous function as `render_callback`: a named one with your prefix can be found, reused and tested, and keeps the registration short. With several new blocks, give each output a file of its own. Leave existing callbacks as they are.
 - Read a value with `easy_fields_get( '<field>', $block )`. Values are clean, not escaped.
 - `easy_fields_get( '<field>', $block, array( 'html' => true ) )` gives the value ready to print. When empty it gives `''`, but date and time pickers give `null`: cast with `(string)` before you compare. A `true_false` or `boolean` always gives `''` here: test it with `if`. This holds for the built-in types. A custom type has to escape by itself.
 - Styling: `theme.json` and block `supports`; Easy Fields adds none. CSS in rem, colors as `var(--wp--preset--color--<slug>)`. Read `references/design.md` of the skill `easy-fields-website` first, if it is there.
-- **The `blocks/` folder is an optional shortcut:** `blocks/<slug>/block.php` and `render.php` register themselves. Use it when the project already does or the user asks: [references/blocks-folder.md](references/blocks-folder.md).
+- **The `blocks/` folder is optional:** `blocks/<slug>/block.php` registers the block by itself and `render.php` prints it. It suits a new project with several blocks. Never move blocks that exist into it unless the user asks: [references/blocks-folder.md](references/blocks-folder.md).
 
 ## A block that exists: add to it, do not rebuild it
 
@@ -75,7 +77,7 @@ Look first at how it is registered. Keep its name and its attributes.
 - [references/field-types.md](references/field-types.md): the table of types, and per type options, stored form, return value and WordPress component.
 - [references/functions.md](references/functions.md): signatures, hooks, filters, the JavaScript API, custom types.
 - [references/post-fields.md](references/post-fields.md): post fields as folders, and printing them in a theme.
-- [references/blocks-folder.md](references/blocks-folder.md): the folder shortcut, with `block.php`, `render.php` and conditions.
+- [references/blocks-folder.md](references/blocks-folder.md): one folder per block, with `block.php`, `render.php` and conditions.
 - [references/how-it-works.md](references/how-it-works.md): what happens between definition and page.
 - [references/options-pages.md](references/options-pages.md): a settings page for values of the whole site.
 
@@ -100,7 +102,7 @@ Conditions hide a field in the editor: `'conditions' => array( array( array( 'fi
 | Sidebar: `sidebar` (default) | a few short settings beside the preview |
 | In the block: `inline` | the content is mostly fields and belongs where the block is: a form inside the block, opened with Edit |
 | Dialog: `panel` | many or wide fields: a dialog |
-| In the preview: `live` | short texts that are typed right in the preview; the other fields open in the dialog |
+| In the preview: `live` | short texts typed in the preview, the other fields in the dialog. No effect with only `string`, `integer`, `number`, `boolean` |
 
 ## Check before you are done
 
@@ -108,6 +110,7 @@ Conditions hide a field in the editor: `'conditions' => array( array( array( 'fi
    In a `blocks/<slug>/block.php` folder it reads `render.php` too: unknown field names and unescaped values fail; an unread field is a notice.
    `--content` checks stored values against the fields (`easy-fields/check-content` over MCP, `manage_options`). It skips blocks with only plain fields, see [references/data-safety.md](references/data-safety.md).
 2. Over MCP (abilities, permission `edit_posts`):
+   - `easy-fields/get-guide` once, first: which ability to call in which order.
    - `easy-fields/list-field-types` this site's types.
    - `easy-fields/get-field-schema` `{ "type": "image" }` options and an example.
    - `easy-fields/validate-definition` `{ "block": { "name": ..., "easy_fields": ... } }` the same check before writing.

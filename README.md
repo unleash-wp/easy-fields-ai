@@ -20,7 +20,7 @@ You use another assistant? See [Codex, ChatGPT, Copilot, VS Code and Cursor](htt
 
 Now open the folder of your test site in your assistant and tell it what you want.
 
-For a whole website the assistant also connects to your site. That needs the plugin MCP Adapter and Node.js, and the assistant walks you through it.
+For a whole website the assistant also connects to your site. That needs the plugin MCP Adapter and Node.js, and the assistant walks you through it. On a local site with WP-CLI the assistant works in the terminal and needs neither.
 
 ## Copy one of these
 
@@ -62,6 +62,18 @@ With Easy Fields your assistant builds real WordPress blocks with fields for tex
 Your blocks stay normal WordPress blocks. You register them with `register_block_type()` and add one key, `easy_fields`:
 
 ```php
+function acme_render_card( $attributes, $content, $block ) {
+	if ( ! function_exists( 'easy_fields_get' ) ) {
+		return '';
+	}
+	return sprintf(
+		'<div %s>%s<h3>%s</h3></div>',
+		get_block_wrapper_attributes(),
+		easy_fields_get( 'photo', $block, array( 'html' => true ) ),
+		esc_html( (string) easy_fields_get( 'title', $block ) )
+	);
+}
+
 add_action( 'init', function () {
 	register_block_type( 'acme/card', array(
 		'title'           => 'Card',
@@ -69,17 +81,7 @@ add_action( 'init', function () {
 			'photo' => array( 'type' => 'image', 'label' => 'Photo' ),
 			'title' => array( 'type' => 'string', 'label' => 'Title' ),
 		),
-		'render_callback' => function ( $attributes, $content, $block ) {
-			if ( ! function_exists( 'easy_fields_get' ) ) {
-				return '';
-			}
-			return sprintf(
-				'<div %s>%s<h3>%s</h3></div>',
-				get_block_wrapper_attributes(),
-				easy_fields_get( 'photo', $block, array( 'html' => true ) ),
-				esc_html( (string) easy_fields_get( 'title', $block ) )
-			);
-		},
+		'render_callback' => 'acme_render_card',
 	) );
 } );
 ```
