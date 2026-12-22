@@ -1,0 +1,45 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "easy-fields",
+  "version": "1.0.0",
+  "description": "Build WordPress blocks and whole websites with the Easy Fields plugin: real blocks, checked fields, pages the owner can edit without AI.",
+  "author": {
+    "name": "UnleashWP",
+    "url": "https://www.unleash-wp.com"
+  },
+  "homepage": "https://support.unleash-wp.com/en/guides/easy-fields/introduction",
+  "repository": "https://github.com/unleash-wp/easy-fields-ai",
+  "license": "GPL-2.0-or-later",
+  "keywords": [
+    "wordpress",
+    "gutenberg",
+    "blocks",
+    "fields",
+    "website"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Easy Fields",
+        "shortDescription": "WordPress blocks and websites",
+        "longDescription": "Easy Fields is a WordPress plugin for blocks with real fields. These skills teach the assistant to use it.\n\nSite owners describe the website they need. The assistant asks for the facts, shows a plan and builds the pages as drafts from WordPress blocks. The owner looks at them and publishes. This needs a connection to the WordPress site, which the skill explains step by step.\n\nDevelopers get blocks, post fields and options pages in PHP, with the right field types, escaped output and a check at the end. This needs access to the files of a theme.\n\nThe site needs WordPress 7.2 or newer, PHP 8.1 or newer and the plugin Easy Fields. The skills are text files. They collect no data.",
+        "developerName": "UnleashWP",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Build WordPress pages as drafts",
+          "Write WordPress blocks in PHP"
+        ],
+        "websiteURL": "https://support.unleash-wp.com/en/guides/easy-fields/introduction",
+        "supportURL": "https://www.unleash-wp.com/en/contact/?topic=support",
+        "privacyPolicyURL": "https://www.unleash-wp.com/en/privacy-policy/",
+        "defaultPrompt": [
+          "Build a website for my flower shop with Easy Fields. I have never used WordPress.",
+          "Make a block \"Service\" with Easy Fields: image, title, text and a link.",
+          "Add an options page \"Company\" with phone, email and opening hours."
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "unleashwp",
+  "owner": {
+    "name": "UnleashWP",
+    "url": "https://www.unleash-wp.com"
+  },
+  "metadata": {
+    "description": "Skills for the WordPress plugins of UnleashWP."
+  },
+  "plugins": [
+    {
+      "name": "easy-fields",
+      "source": "./",
+      "description": "Build WordPress blocks and whole websites with the Easy Fields plugin: real blocks, checked fields, pages the owner can edit without AI."
+    }
+  ]
+}
