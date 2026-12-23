@@ -40,10 +40,12 @@ What happens to block fields depends on whether the editor still knows the block
 | The block | On the page | Save in the editor |
 |---|---|---|
 | `register_block_type()` in PHP without your own `autoRegister`, or a folder block | what your guarded render prints; a folder block prints nothing | **kept**: the editor does not know the block and leaves it as it is |
-| Your own `autoRegister`, fields only through `easy_fields` | your output without them | **values dropped** |
+| Your own `autoRegister`, fields only through `easy_fields`, the post saved once with Easy Fields 1.0.1 or newer | your output without them | **kept**: the copy in `metadata` brings them back |
+| The same, last saved with 1.0.0 | your output without them | **values dropped** |
 | Your own `autoRegister` and the filter from [existing-blocks.md](existing-blocks.md) | your output without them | **kept** |
 | Fields added with `easy_fields_extend_block()` | as before, without them | kept: the copy in `metadata` brings them back |
 
+- The copy is made when the post is saved. After the update to 1.0.1 save such posts once before you switch the plugin off.
 - Post meta written while the plugin is off is stored as sent, with no cleaning.
 
 ## Before the user saves in the editor

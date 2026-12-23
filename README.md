@@ -2,7 +2,7 @@
 
 Describe the website you want. Your AI assistant builds it in WordPress with [Easy Fields](https://www.unleash-wp.com/en/plugins/easy-fields/), and you can change every text and picture later in the editor, without AI and without code.
 
-It works with Claude Code, Codex, GitHub Copilot and Cursor. It is free.
+It is tested with Claude Code and Codex, and there are install steps for GitHub Copilot and Cursor. It is free.
 
 ## Start in three steps
 
@@ -21,6 +21,8 @@ You use another assistant? See [Codex, ChatGPT, Copilot, VS Code and Cursor](htt
 Now open the folder of your test site in your assistant and tell it what you want.
 
 For a whole website the assistant also connects to your site. That needs the plugin MCP Adapter and Node.js, and the assistant walks you through it. On a local site with WP-CLI the assistant works in the terminal and needs neither.
+
+**Which model?** For a whole website or a landing page in Claude Code we recommend Claude Opus 5.5 or newer. With another model, look more closely at the design before you go on.
 
 ## Copy one of these
 

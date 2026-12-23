@@ -34,14 +34,14 @@ if ( '' === $photo && '' !== ( $attributes['photo_url'] ?? '' ) ) {
 }
 ```
 
-After a conversion the attribute belongs to Easy Fields. Without the plugin WordPress no longer knows it: the render gets the value only from the block comment (use `?? ''`, the default is gone), and a save in the editor drops it.
+After a conversion the attribute belongs to Easy Fields. Without the plugin WordPress no longer knows it: the render gets the value only from the block comment (use `?? ''`, the default is gone), and a save in the editor drops it on 1.0.0. From 1.0.1 on the copy brings it back, see below.
 
 ## Values without the plugin
 
 The saved values are in the block comment. While Easy Fields is off, WordPress does not know the fields added through `easy_fields`.
 
 - The block does not set `autoRegister` itself (every new block): the editor does not know the block either and leaves it as it is. Nothing to do. Never add `autoRegister` to such a block.
-- The block sets `autoRegister` itself (an existing PHP-only block): the editor knows the block, and a save drops the values of the new fields. Declare them as plain `attributes` during that time, with the type each field stores:
+- The block sets `autoRegister` itself (an existing PHP-only block): the editor knows the block, but not the new fields. From Easy Fields 1.0.1 on, saving the post keeps a second copy of their values in the block's `metadata`, and they come back. Nothing to do, except to save older posts once. On 1.0.0 a save without the plugin drops the values. Declare them as plain `attributes` during that time, with the type each field stores:
 
 ```php
 <?php
@@ -70,7 +70,7 @@ add_filter(
 | `select` | `string`, with `multiple` `array` |
 | `checkbox` | `array` |
 
-Fields added with `easy_fields_extend_block()` need no filter: they keep a second copy in the block's `metadata` and come back.
+Fields added with `easy_fields_extend_block()` need no filter in any version: they keep the same copy.
 
 ## Full example
 

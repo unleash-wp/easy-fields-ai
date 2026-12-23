@@ -6,7 +6,7 @@
 
 Build the pages anyway and say what the user sets, under **Appearance → Editor → Styles** (block theme) or **Appearance → Customize** (older theme):
 
-- Colors: background, text, links and buttons, with the values you suggest
+- Colors: background, text, links and buttons, with the values you suggest, see [colors.md](colors.md)
 - Typography: the font and size of headings and text, from what the theme offers
 - Header and footer: **Appearance → Editor → Patterns**, template parts
 
@@ -50,8 +50,8 @@ Version: 1.0.0
 				{ "slug": "base", "name": "Background", "color": "#1c1410" },
 				{ "slug": "contrast", "name": "Text", "color": "#f4e8d7" },
 				{ "slug": "accent-1", "name": "Accent", "color": "#e8a255" },
-				{ "slug": "accent-2", "name": "Second accent", "color": "#c8693c" },
-				{ "slug": "accent-3", "name": "Light accent", "color": "#f0c9a0" },
+				{ "slug": "accent-2", "name": "Accent, pointed at", "color": "#f0b673" },
+				{ "slug": "accent-3", "name": "Quiet accent", "color": "#4a3526" },
 				{ "slug": "accent-4", "name": "Quiet text", "color": "#bfae98" },
 				{ "slug": "accent-5", "name": "Section background", "color": "#2a1f18" },
 				{ "slug": "accent-6", "name": "Lines", "color": "color-mix(in srgb, currentColor 20%, transparent)" }
@@ -60,8 +60,8 @@ Version: 1.0.0
 		"typography": {
 			"fluid": true,
 			"fontSizes": [
-				{ "slug": "small", "name": "Small", "size": "0.875rem" },
-				{ "slug": "medium", "name": "Text", "size": "1.125rem" },
+				{ "slug": "small", "name": "Small", "size": "1rem" },
+				{ "slug": "medium", "name": "Text", "size": "1.25rem" },
 				{ "slug": "large", "name": "Large", "size": "1.5rem", "fluid": { "min": "1.25rem", "max": "1.5rem" } },
 				{ "slug": "x-large", "name": "Heading", "size": "3rem", "fluid": { "min": "2rem", "max": "3rem" } },
 				{ "slug": "xx-large", "name": "Display", "size": "5rem", "fluid": { "min": "2.75rem", "max": "5rem" } }
@@ -79,7 +79,7 @@ Version: 1.0.0
 			"link": { "color": { "text": "var(--wp--preset--color--accent-1)" } },
 			"button": { "color": { "background": "var(--wp--preset--color--accent-1)", "text": "var(--wp--preset--color--base)" } }
 		},
-		"css": "h1, h2, h3 { text-wrap: balance; } p, li { text-wrap: pretty; } .acme-picture img { display: block; width: 100%; height: auto; }"
+		"css": "h1, h2, h3 { text-wrap: balance; } p, li { text-wrap: pretty; }"
 	}
 }
 ```
@@ -140,9 +140,11 @@ Big photos, sections with a background and price lines are own blocks (skill `ea
 <?php
 $acme_wrapper = get_block_wrapper_attributes( array( 'class' => 'alignfull has-global-padding is-layout-constrained' ) );
 $acme_picture = function_exists( 'easy_fields_get' )
-	? '<div class="alignfull acme-picture">' . easy_fields_get( 'photo', $block, array( 'html' => true ) ) . '</div>'
+	? '<div class="alignfull acme-picture">' . easy_fields_get( 'image', $block, array( 'html' => true ) ) . '</div>'
 	: '';
 ```
+
+Its `style.css` in the folder of the block holds `.acme-picture img { display: block; width: 100%; height: auto; }`. It loads with `'style' => 'file:./style.css'` in `block.php`.
 
 A block theme of its own, without a parent, has the same files without the `Template` line, plus `templates/index.html` with the content of `page.html`. Its `theme.json` also needs these keys, a font, and spacing sizes for the padding of header and footer:
 
@@ -162,3 +164,13 @@ A block theme of its own, without a parent, has the same files without the `Temp
 ```
 
 The user activates the theme under **Appearance → Themes**. Activate it yourself only on a local website and after a yes. A `theme.json` setting the user changed under Styles wins over the file.
+
+## Before you show the site
+
+- Clear every value on the options page once and look at the header and footer as a visitor. No note such as "Add your phone number" may show. Then put the values back.
+- Lists: with more entries than fit on one page the next page can be reached, also with a filter on and without JavaScript.
+- **Settings → Reading** on "Your latest posts" and on a page: the front page is right in both.
+- Scroll slowly and quickly, and click through the menu from the top and from halfway down: the header stays still. Screenshots do not show a jump, so watch it move.
+- Open and close the menu on a phone: it closes as smoothly as it opens. WordPress hides it at once, so a movement only for opening ends in a jump.
+- Open every template in the Site Editor: no block asks to be recovered.
+- Links in patterns lead to pages that exist.

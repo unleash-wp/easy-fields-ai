@@ -8,6 +8,8 @@ license: GPL-2.0-or-later
 
 Requires WordPress 7.2+ and PHP 8.1+. Values are core block attributes; Easy Fields adds field controls and checks.
 
+Before the first new block of a project, read [references/conventions.md](references/conventions.md): names, order, edit mode and files are the same in every block.
+
 ## A new block: `register_block_type()`
 
 This is the normal way. `functions.php` of the theme, or a plugin file:
@@ -18,14 +20,17 @@ function acme_render_card( $attributes, $content, $block ) {
 	if ( ! function_exists( 'easy_fields_get' ) ) {
 		return '';
 	}
-	$more = esc_url( (string) easy_fields_get( 'more', $block ) );
+	$link = (array) easy_fields_get( 'link', $block, array( 'format' => 'array' ) );
+	$url  = esc_url( (string) ( $link['url'] ?? '' ) );
+	$text = (string) ( $link['title'] ?? '' );
+	$tab  = '_blank' === ( $link['target'] ?? '' ) ? ' target="_blank" rel="noopener"' : '';
 
 	return sprintf(
 		'<div %1$s>%2$s<h3>%3$s</h3>%4$s</div>',
 		get_block_wrapper_attributes(),
-		easy_fields_get( 'photo', $block, array( 'html' => true ) ),
+		easy_fields_get( 'image', $block, array( 'html' => true ) ),
 		esc_html( (string) easy_fields_get( 'title', $block ) ),
-		'' === $more ? '' : '<a href="' . $more . '">Read more</a>'
+		'' === $url || '' === $text ? '' : '<a href="' . $url . '"' . $tab . '>' . esc_html( $text ) . '</a>'
 	);
 }
 
@@ -35,13 +40,16 @@ add_action(
 		register_block_type(
 			'acme/card',
 			array(
-				// Easy Fields sets autoRegister. Never set it here: without the plugin a save in the editor would empty the fields.
+				// Easy Fields sets autoRegister. Never set it here: on Easy Fields 1.0.0 a save without the plugin would empty the fields.
 				// Only a block with no fields of its own, such as one printing option values, needs 'supports' => array( 'autoRegister' => true ).
 				'title'           => 'Card',
+				'description'     => 'A picture with a title and a link.',
+				'icon'            => 'format-image',
+				'example'         => array( 'attributes' => array( 'title' => 'Our workshop' ) ),
 				'easy_fields'     => array(
-					'photo' => array( 'type' => 'image', 'label' => 'Photo' ),
 					'title' => array( 'type' => 'string', 'label' => 'Title' ),
-					'more'  => array( 'type' => 'link', 'label' => 'Link' ),
+					'image' => array( 'type' => 'image', 'label' => 'Image' ),
+					'link'  => array( 'type' => 'link', 'label' => 'Link', 'with_title' => true ),
 				),
 				'render_callback' => 'acme_render_card',
 			)
@@ -67,11 +75,12 @@ Look first at how it is registered. Keep its name and its attributes.
 | Its own JavaScript, or another plugin's block | `easy_fields_extend_block()` on `init` |
 
 - A name in `attributes` wins over a field of that name. To convert, move it out of `attributes`; the value stays only if the kind of value stays (an address is no `image`).
-- Guard the output with `function_exists( 'easy_fields_get' )`. If the block sets `autoRegister` itself, also add the filter from [references/existing-blocks.md](references/existing-blocks.md), or a save without the plugin empties the new fields.
+- Guard the output with `function_exists( 'easy_fields_get' )`. If the block sets `autoRegister` itself and the site runs Easy Fields 1.0.0, also add the filter from [references/existing-blocks.md](references/existing-blocks.md), or a save without the plugin empties the new fields. From 1.0.1 on they are kept.
 - Before you rename, remove or retype anything, read [references/data-safety.md](references/data-safety.md): a save in the editor can delete values for good.
 
 ## Read when you need it
 
+- [references/conventions.md](references/conventions.md): before the first new block, so that all blocks are built alike.
 - [references/existing-blocks.md](references/existing-blocks.md): the three ways in full, converting an attribute, complete examples.
 - [references/data-safety.md](references/data-safety.md): before any change to a definition that has content.
 - [references/field-types.md](references/field-types.md): the table of types, and per type options, stored form, return value and WordPress component.
@@ -173,5 +182,5 @@ add_action(
 ## No lock-in
 
 - Values are core data: block attributes in the post content, post meta, options (named `<post_id>_<field>` after the options page's `post_id`). They stay in the database without Easy Fields; core reads them with `parse_blocks()`, `get_post_meta()` and `get_option()`.
-- A block the editor still knows but whose fields it does not know is emptied when its post is saved: see [references/data-safety.md](references/data-safety.md).
+- On 1.0.0, or in a post not saved since the update to 1.0.1, a block the editor still knows but whose fields it does not know is emptied when its post is saved: see [references/data-safety.md](references/data-safety.md).
 - Without the plugin, a guarded render shows what does not need Easy Fields: `echo esc_html( function_exists( 'easy_fields_get' ) ? (string) easy_fields_get( 'title', $block ) : (string) ( $attributes['title'] ?? '' ) );`. Folder blocks show nothing.

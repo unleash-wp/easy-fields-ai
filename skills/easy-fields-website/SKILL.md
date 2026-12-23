@@ -90,14 +90,14 @@ Own blocks take the keys that `list-blocks` names. An `image` takes the media `i
 ```
 
 - Never send `script`, `style`, `iframe` or `on...` attributes.
-- Colors and fonts come from the theme, see [references/theme.md](references/theme.md).
+- Colors and fonts come from the theme, see [references/theme.md](references/theme.md). No colors from the user: [references/colors.md](references/colors.md).
 - A contact form needs a form plugin. If `list-blocks` or the allowed blocks name none, offer phone and email as buttons and say that a form is the next step.
-- Imprint and privacy policy: make the page only with a text the user gives you. Do not write legal texts.
-- A block of the user's own needs PHP files in the theme. On a test copy with access to the theme folder use the skill `easy-fields-blocks`. Otherwise build with the blocks above: a mistake in PHP can take a live site down.
+- Imprint and privacy policy: make the page only with a text the user gives you. Do not write legal texts. Always plan the links: a small menu of its own in the footer, on every page. If the pages are missing, tell the user before the site goes live.
+- A block of the user's own needs PHP files in the theme. On a test copy with access to the theme folder use the skill `easy-fields-blocks`, and its `references/conventions.md` first, so all blocks of the site are built alike. Otherwise build with the blocks above: a mistake in PHP can take a live site down.
 
 ## 5. Check, then let the user look
 
-1. Call `easy-fields/preview-page` for each draft. Fix empty links, missing alt text, double headings and skipped heading levels.
+1. If you changed the theme, go through "Before you show the site" in [references/theme.md](references/theme.md). Call `easy-fields/preview-page` for each draft. Fix empty links, missing alt text, double headings and skipped heading levels.
 2. Look at each draft at the width of a computer and of a phone, if you have a browser: spacing, alignment, contrast, hover, cut-off text. No browser? Ask the user to look at it on both.
 3. Send the user the link to each draft and the open points. Ask what should change.
 4. Change texts and pictures of a draft with `easy-fields/set-block-values`. It cannot add, remove or move blocks, and it refuses a block with a class or anchor and an image with a link or caption. Then the user makes the change in the editor, or agrees to a new draft and moves the old draft to the trash.
