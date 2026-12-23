@@ -111,7 +111,8 @@ const PAIRS = array(
 	array( 'base', 'accent-2' ),
 );
 
-if ( realpath( $_SERVER['SCRIPT_FILENAME'] ?? '' ) !== __FILE__ ) {
+// The folder can lie in the web root, so a visitor gets nothing.
+if ( 'cli' !== PHP_SAPI || realpath( $_SERVER['SCRIPT_FILENAME'] ?? '' ) !== __FILE__ ) {
 	return;
 }
 

@@ -35,5 +35,6 @@ wp eval-file /path/to/ability.php build-page page.json --user=<ID>
 
 - The input is the same JSON as over a connection. Put it in a file. An ability without input takes no file.
 - `--user` decides what is allowed. Take a user with the role Editor. The menu and some checks need an Administrator: ask before you use one. Without `--user` hardly any call works.
-- A picture from the computer: `{ "data": "@photo.jpg", "filename": "photo.jpg", "alt": "..." }` for `import-media`.
-- Start with `get-guide`. Set nothing with `wp post update`, `wp option update` or SQL: these skip the checks.
+- A picture from the computer: `{ "data": "@photo.jpg", "filename": "photo.jpg", "alt": "..." }` for `import-media`. Only a picture the user named for this website, because it is public at once. Never another file of the computer.
+- Start with `get-guide`. Set no field, block or option with `wp post update`, `wp option update` or SQL: these skip the checks.
+- When `get-guide` names no ability for the excerpt, the featured image or the terms of a post that exists, use `wp post update <ID> --post_excerpt="..."`, `wp post meta update <ID> _thumbnail_id <media ID>` and `wp post term set <ID> <taxonomy> <term>`. Only on a local website, and show the user first what changes.

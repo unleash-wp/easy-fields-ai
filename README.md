@@ -1,4 +1,4 @@
-# Easy Fields for AI
+# Easy Fields Skills
 
 Describe the website you want. Your AI assistant builds it in WordPress with [Easy Fields](https://www.unleash-wp.com/en/plugins/easy-fields/), and you can change every text and picture later in the editor, without AI and without code.
 
@@ -6,23 +6,23 @@ It is tested with Claude Code and Codex, and there are install steps for GitHub 
 
 ## Start in three steps
 
-**1. Get a WordPress test site.** A local one is enough, for example with [WordPress Studio](https://developer.wordpress.com/studio/). You need WordPress 7.2 or newer.
+**1. Get a WordPress test site.** A local one is enough, for example with [WordPress Studio](https://developer.wordpress.com/studio/). Use a current version of WordPress.
 
-**2. Add the Easy Fields plugin.** [Download the ZIP](https://downloads.unleash-wp.com/easy-fields), then upload and activate it under **Plugins → Add Plugin**.
+**2. Add the Easy Fields plugin.** Download it from [our website](https://www.unleash-wp.com/en/plugins/easy-fields/), then upload and activate it under **Plugins → Add Plugin**.
 
 **3. Teach your assistant.** Type this in Claude Code:
 
 ```text
-/plugin install easy-fields --marketplace unleash-wp/easy-fields-ai
+/plugin install easy-fields --marketplace unleash-wp/easy-fields-skills
 ```
 
-You use another assistant? See [Codex, ChatGPT, Copilot, VS Code and Cursor](https://github.com/unleash-wp/easy-fields-ai/blob/main/docs/install.md).
+You use another assistant? See [Codex, ChatGPT, Copilot, VS Code and Cursor](https://github.com/unleash-wp/easy-fields-skills/blob/main/docs/install.md).
 
 Now open the folder of your test site in your assistant and tell it what you want.
 
 For a whole website the assistant also connects to your site. That needs the plugin MCP Adapter and Node.js, and the assistant walks you through it. On a local site with WP-CLI the assistant works in the terminal and needs neither.
 
-**Which model?** For a whole website or a landing page in Claude Code we recommend Claude Opus 5.5 or newer. With another model, look more closely at the design before you go on.
+**Which model?** For a whole website or a landing page in Claude Code we recommend the current Claude Opus. With another model, look more closely at the design before you go on.
 
 ## Copy one of these
 
@@ -57,7 +57,7 @@ With Easy Fields your assistant builds real WordPress blocks with fields for tex
 
 - Work on a test site and keep a backup. Changes to a published page are live at once, so your assistant is told to ask you first.
 - Never type a password into the chat.
-- The skills are text files and one small PHP script that works out colors. They send us nothing. [Read what they do](https://github.com/unleash-wp/easy-fields-ai/blob/main/docs/privacy.md).
+- The skills are text files and one small PHP script that works out colors. They send us nothing. [Read what they do](https://github.com/unleash-wp/easy-fields-skills/blob/main/docs/privacy.md).
 
 ## For developers
 
@@ -94,7 +94,7 @@ There is no build step. It works for blocks you already have, too:
 Add an image and a link to my existing block. Do not rebuild it, and keep what is in my posts.
 ```
 
-More: [install with Composer and other assistants](https://github.com/unleash-wp/easy-fields-ai/blob/main/docs/install.md), [handbook](https://support.unleash-wp.com/en/guides/easy-fields/build-blocks), [reference](https://support.unleash-wp.com/en/api/easy-fields/overview).
+More: [install with Composer and other assistants](https://github.com/unleash-wp/easy-fields-skills/blob/main/docs/install.md), [handbook](https://support.unleash-wp.com/en/guides/easy-fields/build-blocks), [reference](https://support.unleash-wp.com/en/api/easy-fields/overview).
 
 ## Stuck?
 

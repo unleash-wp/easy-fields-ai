@@ -137,7 +137,7 @@ add_action(
 );
 ```
 
-An extension reads only `extends`, `title` and `easy_fields`. Its fields sit in the block settings; `edit_mode` does not apply. The block prints nothing new on its own: read the value in your code with `easy_fields_get( 'campaign', $instance )`, where `$instance` is the third argument of `render_block_core/button`.
+An extension reads only `extends`, `title` and `easy_fields`. Its fields sit in the block settings; `edit_mode` does not apply. A `render.php` beside it is never used, and `wp easy-fields check` says so. The block prints nothing new on its own: read the value in your code with `easy_fields_get( 'campaign', $instance )`, where `$instance` is the third argument of `render_block_core/button`.
 
 Change the block's HTML with `WP_HTML_Tag_Processor`, not with string replacement:
 

@@ -14,7 +14,8 @@ Two assistants, or the same one next week, build blocks that look as if one pers
 | The link or button | `link` | `link` with `'with_title' => true`; without it only when another field is the text of the link |
 | A second one of these | `link_second`, `image_second` | the same |
 | A switch | `show_<what>` | `true_false` |
-| How it looks | `look` | `button_group` |
+| Its shape | `look` | `button_group` |
+| Its background color | `background` | `color` |
 
 Other content gets a plain noun: `price`, `opens`, `quote`. English, lower case, words joined by `_`, no name of the block in front.
 
@@ -38,36 +39,76 @@ if ( '' !== $acme_url && '' !== $acme_text ) {
 }
 ```
 
+## Core blocks or one block with fields
+
+Before the first block of a website, find out how its owner wants to change it later. **The default is one block with fields per section:** click it, fill it in, done. The design stays as it is, and an assistant can change single values safely. When the owner wants to build freely, make the sections of WordPress blocks.
+
+| The editor wants to | Build it as |
+|---|---|
+| write freely, move, add and remove parts, mix in other blocks | WordPress blocks, saved as a pattern |
+| click a section, fill in a few fields and be done; the design must stay as it is | one block with fields |
+| use a WordPress block that lacks one or two settings | `'extends' => 'core/button'` |
+| show the same data in several places | post fields or an options page, printed by a block |
+
+The same section can be either. Questions and answers as `core/accordion`: any number of questions, and any block inside an answer. As one block with fields: a heading and one tab per question, nobody can break the layout, but the number of questions is fixed.
+
+Ask this once for the whole website, not for each block, and wait for the answer before you build. Only when the user tells you to decide, take the default and say so in one sentence. When you add to a website that exists, follow what is there. Keep to one way for the same kind of section on the whole site.
+
+Either way, never rebuild what WordPress does well: `core/navigation`, `core/breadcrumbs`, `core/query`, `core/social-links`, `core/table`, and the text of posts. Style these in `theme.json` or with a block style.
+
+A block with fields may still print a WordPress block: write its markup once in the render file and pass it through `do_blocks()`. Keyboard, screen reader and movement then come from WordPress. Never rebuild those yourself.
+
+Templates and template parts are made of WordPress blocks. Put a block with fields there only for what WordPress cannot do.
+
 ## Order
 
 Content, picture, link, look: in every block. Up to six fields stand in one list. With more, use tabs with these names, and leave out the ones you do not need: `tab_content`, `tab_image`, `tab_link`, `tab_display`.
 
 Each field has a `label`. A `help` is one sentence and says what the label cannot. A field appears only when it has an effect: use `conditions`.
 
+Several entries of the same kind in one block, such as six boxes: one `tab` per entry, named `Box 1`, `Box 2`. Every entry is then one click away and nobody scrolls. Keep the names short, so all tabs fit in one line; from about eight on use `'placement' => 'left'`. No `accordion` for entries. An `accordion` is for a few extra settings that most editors never open.
+
+A color is always a `color` field, never a `select` with names like Light or Accent. Editors then see the real colors of the theme. Leave out `custom`, so the text color can follow: map each palette slug to its text color in `render.php`, and an empty value to the default look. A `select` or `button_group` is right for a shape, such as Filled or Outline.
+
 ## Where editors fill them
 
-Decide once for the project, not per block. Take the first line that fits:
+All fields of one block stand in one place. Count them, without `tab`, `accordion` and `message`:
 
-1. Any block has a picture or a link: `inline` for all
-2. The blocks hold only texts: `live` for all. It takes effect once a block has a `textarea` or `wysiwyg`; a block with nothing but `string`, `integer`, `number` or `boolean` ignores `edit_mode` and shows its fields in the sidebar
-3. A block without content of its own, only one to three settings, such as a list of posts: `sidebar`, also beside the others
+1. Up to four: `sidebar`
+2. Five to twelve, all of them short text, numbers or choices: `inline`
+3. A picture, a link or tabs among them, more than twelve, or several entries of the same kind: `panel`
+
+This goes for every block of the project, so editors always know where to look. Do not pick `live` unless the user asks for it: it splits a block in two, texts in the preview and the rest behind a button. A block with nothing but `string`, `integer`, `number` or `boolean` ignores `edit_mode` and shows its fields in the sidebar.
 
 Fields of a post stay in the sidebar.
 
 ## Looks, not design settings
 
-Editors choose between finished looks, never single values. No fields for spacing, font size, width or CSS, and a color only when the user asks for it.
+Editors choose between finished shapes, never single values. No fields for spacing, font size, width or CSS.
 
 ```php
 'look' => array(
 	'type'    => 'button_group',
 	'label'   => 'Look',
-	'choices' => array( 'light' => 'Light', 'dark' => 'Dark' ),
-	'default' => 'light',
+	'choices' => array( 'filled' => 'Filled', 'outline' => 'Outline' ),
+	'default' => 'filled',
 ),
 ```
 
-Two to four choices, named by what people see. The output adds one class, `acme-card--dark`, and the CSS of the theme says what it means. No second look needed? Leave the field out.
+Two to four choices, named by what people see. The output adds one class, `acme-card--outline`, and the CSS says what it means. No second look needed? Leave the field out.
+
+## Colors and pictures as a background
+
+A block gets a color field when editors are meant to choose its background, such as a section or six tiles that differ. Otherwise the theme decides and there is no field.
+
+```php
+'background' => array( 'type' => 'color', 'label' => 'Background' ),
+```
+
+- Without `custom` only the colors of the theme are offered. The stored value is `var:preset|color|slug`, the value you read is `var(--wp--preset--color--slug)`.
+- The text color is never a second field. Keep one list, slug to text color, in one function of the theme or plugin and use it in every block that needs it. An unknown slug and an empty value get the default look. Check each pair: 4.5 to 1 for text.
+- Color and picture together are two fields. The picture lies on top of the color, so the color shows while it loads and when it is empty.
+- Text on a picture needs a dark or light layer between them, set in the CSS and strong enough for the brightest photo. No field for its strength.
 
 ## Files and CSS
 
@@ -90,7 +131,11 @@ Copy the folder to another theme and the block works there, in the colors and ty
   ```php
   wp_register_style( 'acme-card', get_theme_file_uri( 'blocks/card/style.css' ), array(), '1.0.0' );
   wp_register_script_module( 'acme/card', get_theme_file_uri( 'blocks/card/view.js' ), array( '@wordpress/interactivity' ), '1.0.0' );
-  // In the args of the block:
+  ```
+
+  And in the args of the block:
+
+  ```php
   'style_handles'          => array( 'acme-card' ),
   'view_script_module_ids' => array( 'acme/card' ),
   ```

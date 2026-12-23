@@ -167,9 +167,11 @@ The user activates the theme under **Appearance → Themes**. Activate it yourse
 
 ## Before you show the site
 
-- Clear every value on the options page once and look at the header and footer as a visitor. No note such as "Add your phone number" may show. Then put the values back.
+The first and the third point change the site. Do them only on a local or test copy and after a yes. Never on a live site: there you only look.
+
+- Save the values of the options page to a file outside the website first, they have no revisions. Then clear them, and look at the header and footer as a visitor. No note such as "Add your phone number" may show. Put the values back and compare them with the file.
 - Lists: with more entries than fit on one page the next page can be reached, also with a filter on and without JavaScript.
-- **Settings → Reading** on "Your latest posts" and on a page: the front page is right in both.
+- **Settings → Reading** on "Your latest posts" and on a page: the front page is right in both. Note what was selected and set it back.
 - Scroll slowly and quickly, and click through the menu from the top and from halfway down: the header stays still. Screenshots do not show a jump, so watch it move.
 - Open and close the menu on a phone: it closes as smoothly as it opens. WordPress hides it at once, so a movement only for opening ends in a jump.
 - Open every template in the Site Editor: no block asks to be recovered.

@@ -4,26 +4,26 @@ The short way for Claude Code is in the [README](../README.md). This page has th
 
 ## What you need
 
-- A test copy of your site with WordPress 7.2 or newer and PHP 8.1 or newer
-- The plugin Easy Fields on that site, installed and activated
+- A test copy of your site with a current version of WordPress and PHP
+- The plugin [Easy Fields](https://www.unleash-wp.com/en/plugins/easy-fields/) on that site, installed and activated
 - One of the assistants on this page
 - For blocks: [WP-CLI](https://wp-cli.org), so the assistant can check its work
-- For a website without code: also the plugin [MCP Adapter](https://wordpress.org/plugins/mcp-adapter/), Node.js 18 or newer and an assistant that runs on your computer. A site on your own computer works without them when your assistant has a terminal and WP-CLI. The skill helps you connect them, or follow the [quick start](https://support.unleash-wp.com/en/guides/easy-fields/ai-quick-start)
+- For a website without code: also the plugin [MCP Adapter](https://wordpress.org/plugins/mcp-adapter/), Node.js and an assistant that runs on your computer. A site on your own computer works without them when your assistant has a terminal and WP-CLI. The skill helps you connect them, or follow the [quick start](https://support.unleash-wp.com/en/guides/easy-fields/ai-quick-start)
 
 ## Your assistant
 
 **Claude Code**
 
 ```text
-/plugin install easy-fields --marketplace unleash-wp/easy-fields-ai
+/plugin install easy-fields --marketplace unleash-wp/easy-fields-skills
 ```
 
-This needs Claude Code 2.1.275 or newer. Update an older one with `claude update`.
+If your Claude Code does not know this command, update it with `claude update`.
 
 **Codex**
 
 ```bash
-codex plugin marketplace add unleash-wp/easy-fields-ai
+codex plugin marketplace add unleash-wp/easy-fields-skills
 ```
 
 ```bash
@@ -35,14 +35,14 @@ codex plugin add easy-fields@unleashwp
 **GitHub Copilot CLI**
 
 ```bash
-copilot plugin marketplace add unleash-wp/easy-fields-ai
+copilot plugin marketplace add unleash-wp/easy-fields-skills
 ```
 
 ```bash
 copilot plugin install easy-fields@unleashwp
 ```
 
-**VS Code with Copilot:** open the Command Palette, choose **Chat: Install Plugin from Source** and enter `https://github.com/unleash-wp/easy-fields-ai`.
+**VS Code with Copilot:** open the Command Palette, choose **Chat: Install Plugin from Source** and enter `https://github.com/unleash-wp/easy-fields-skills`.
 
 **Cursor:** copy this repository to `~/.cursor/plugins/local/easy-fields`, then run **Developer: Reload Window**.
 

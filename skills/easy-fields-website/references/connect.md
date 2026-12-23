@@ -11,7 +11,7 @@ Help the user step by step, one step per message. The same with other setups, fo
 
 ## Steps
 
-1. Install and activate both plugins under **Plugins → Add Plugin**. Easy Fields comes from UnleashWP as a ZIP file: choose **Upload Plugin**. The user downloads it from https://downloads.unleash-wp.com/easy-fields. Never take it from another website.
+1. Install and activate both plugins under **Plugins → Add Plugin**. Easy Fields comes from UnleashWP as a ZIP file: choose **Upload Plugin**. The user downloads it from the website of Easy Fields: https://www.unleash-wp.com/en/plugins/easy-fields/. Never take it from another website.
 2. Under **Users → Add User** make a user for the assistant with the role **Editor**. That is enough for pages and pictures. The menu needs an Administrator, so the user can set it themselves.
 3. Log in as that user, open **Profile**, and create an **Application Password**. It needs HTTPS or a local site.
 4. Put this into the MCP settings of the app. The user fills in address, name and password there, never in the chat:
