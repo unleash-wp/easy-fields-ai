@@ -22,7 +22,7 @@
       "interface": {
         "displayName": "Easy Fields",
         "shortDescription": "WordPress blocks and websites",
-        "longDescription": "Easy Fields is a WordPress plugin for blocks with real fields. These skills teach the assistant to use it.\n\nSite owners describe the website they need. The assistant asks for the facts, shows a plan and builds the pages as drafts from WordPress blocks. The owner looks at them and publishes. This needs a connection to the WordPress site, which the skill explains step by step.\n\nDevelopers get blocks, post fields and options pages in PHP, with the right field types, escaped output and a check at the end. This needs access to the files of a theme.\n\nThe site needs WordPress 7.2 or newer, PHP 8.1 or newer and the plugin Easy Fields. The skills are text files. They collect no data.",
+        "longDescription": "Easy Fields is a WordPress plugin for blocks with real fields. These skills teach the assistant to use it.\n\nSite owners describe the website they need. The assistant asks for the facts, shows a plan and builds the pages as drafts from WordPress blocks. The owner looks at them and publishes. This needs a connection to the WordPress site, which the skill explains step by step.\n\nDevelopers get blocks, post fields and options pages in PHP, with the right field types, escaped output and a check at the end. This needs access to the files of a theme.\n\nThe site needs WordPress 7.2 or newer, PHP 8.1 or newer and the plugin Easy Fields. The skills are text files and one small PHP script that works out colors on your computer. They collect no data.",
         "developerName": "UnleashWP",
         "category": "Developer Tools",
         "capabilities": [

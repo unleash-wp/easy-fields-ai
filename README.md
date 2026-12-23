@@ -57,7 +57,7 @@ With Easy Fields your assistant builds real WordPress blocks with fields for tex
 
 - Work on a test site and keep a backup. Changes to a published page are live at once, so your assistant is told to ask you first.
 - Never type a password into the chat.
-- The skills are plain text files and send us nothing. [Read what they do](https://github.com/unleash-wp/easy-fields-ai/blob/main/docs/privacy.md).
+- The skills are text files and one small PHP script that works out colors. They send us nothing. [Read what they do](https://github.com/unleash-wp/easy-fields-ai/blob/main/docs/privacy.md).
 
 ## For developers
 
