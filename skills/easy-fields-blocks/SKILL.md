@@ -159,12 +159,7 @@ Conditions hide a field in the editor: `'conditions' => array( array( array( 'fi
    - `easy-fields/get-guide` once, first: which ability to call in which order.
    - `easy-fields/list-field-types` this site's types.
    - `easy-fields/get-field-schema` `{ "type": "image" }` options and an example.
-   - `easy-fields/validate-definition` `{ "block": { "name": ..., "easy_fields": ... } }` the same check before writing. Without a connection, on a website on this computer, put the same JSON into a file and run it over WP-CLI:
-
-     ```bash
-     wp eval 'echo wp_json_encode( wp_get_ability( "easy-fields/validate-definition" )->execute( json_decode( file_get_contents( "/path/to/input.json" ), true ) ) );' --user=<ID>
-     ```
-
+   - `easy-fields/validate-definition` `{ "block": { "name": ..., "easy_fields": ... } }` the same check before writing. Without a connection, on a website on this computer, put the same JSON into a file and call the ability as [the page about WP-CLI](../easy-fields-website/references/cli.md) shows, with `validate-definition` as its name.
    - `easy-fields/scaffold-block` `{ "name", "title", "edit_mode"?, "fields": [ { "name", "type", "label"? } ] }` for the folder way: a checked `block.php`, `render.php` and `style.css` as text.
    - `easy-fields/list-blocks` the blocks with fields; `{ "names": [ "acme/card" ] }` picks some.
    - `easy-fields/render-preview` `{ "block": "acme/card", "values": { ... } }` its HTML; CLI `wp easy-fields render <block> --attributes=<json>`.
