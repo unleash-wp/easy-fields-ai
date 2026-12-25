@@ -74,7 +74,7 @@ Both fit every kind of business. Your own website and free community projects ar
 - Work on a test site and keep a backup. Changes to a published page are live at once, so your assistant is told to ask you first.
 - Never type a password into the chat.
 - Your assistant installs no theme and no plugin without your yes.
-- The skills are text files and one small PHP script that works out colors. They send us nothing. [Read what they do](https://github.com/unleash-wp/easy-fields-skills/blob/main/docs/privacy.md).
+- The skills are text files. They send us nothing. [Read what they do](https://github.com/unleash-wp/easy-fields-skills/blob/main/docs/privacy.md).
 
 ## For developers
 
