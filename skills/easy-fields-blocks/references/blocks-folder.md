@@ -1,6 +1,6 @@
 # One folder per block
 
-A block can also be a folder. It registers itself, so it needs no `block.json` and no `register_block_type()`. This is optional: `register_block_type()` with a named callback does the same. The folder suits a new project with several blocks, so each output has its own file.
+A block can also be a folder. It registers itself, so it needs no `block.json` and no `register_block_type()`. This is the normal way for a new block. A project that registers its blocks with `register_block_type()` stays with that.
 
 ```
 <theme>/blocks/<slug>/block.php   returns the block args with `easy_fields`
@@ -8,6 +8,7 @@ A block can also be a folder. It registers itself, so it needs no `block.json` a
 ```
 
 - Put it in the active theme (a child theme wins). For a plugin add the folder: `add_filter( 'easy_fields_block_folders', fn( $dirs ) => array_merge( $dirs, array( __DIR__ . '/blocks' ) ) );`
+- Every folder directly in `blocks/` needs a `block.php`. Without one `wp easy-fields check` reports `folder_missing_file` and ends with 1. What several blocks share, and the files of blocks you register yourself, stand elsewhere, such as in `assets/` or `inc/`.
 - Set `name` (`acme/card`), else the namespace is the parent theme's folder.
 - `return` the array last: not in both branches of an `if`, no function after it. Else nothing loads.
 - Do not set `autoRegister`: Easy Fields does.
@@ -18,29 +19,30 @@ A block can also be a folder. It registers itself, so it needs no `block.json` a
 
 ## Examples
 
-`blocks/card/block.php`
+`blocks/teaser/block.php`
 
 ```php
 <?php
-// Card: an image and a title that links.
+// Teaser: an image and a title that links.
 
 return array(
-	'name'        => 'acme/card',
-	'title'       => 'Card',
+	'name'        => 'acme/teaser',
+	'title'       => 'Teaser',
 	'description' => 'A picture and a title that links.',
 	'category'    => 'design',
 	'icon'        => 'format-image',
 	'example'     => array( 'attributes' => array( 'title' => 'Our workshop' ) ),
+	'edit_mode'   => 'panel',
 	'easy_fields' => array(
 		'title' => array( 'type' => 'string', 'label' => 'Title' ),
 		'image' => array( 'type' => 'image', 'label' => 'Image', 'size' => 'medium' ),
-		// The title of the card is the text of the link, so no 'with_title' here.
+		// The title of the teaser is the text of the link, so no 'with_title' here.
 		'link'  => array( 'type' => 'link', 'label' => 'Link' ),
 	),
 );
 ```
 
-`blocks/card/render.php`
+`blocks/teaser/render.php`
 
 ```php
 <?php
@@ -78,6 +80,7 @@ return array(
 	'category'    => 'design',
 	'icon'        => 'megaphone',
 	'example'     => array( 'attributes' => array( 'title' => 'Visit us' ) ),
+	'edit_mode'   => 'panel',
 	'easy_fields' => array(
 		'title'       => array( 'type' => 'string', 'label' => 'Title' ),
 		'show_button' => array( 'type' => 'true_false', 'label' => 'Show button' ),
@@ -93,11 +96,11 @@ return array(
 defined( 'ABSPATH' ) || exit;
 
 $acme_link = (array) easy_fields_get( 'link', $block, array( 'format' => 'array' ) );
-$acme_text = (string) ( $acme_link['title'] ?? '' );
+$acme_text = (string) ( ( $acme_link['title'] ?? '' ) ?: ( $acme_link['url'] ?? '' ) );
 $acme_url  = esc_url( (string) ( $acme_link['url'] ?? '' ) );
 $acme_tab  = '_blank' === ( $acme_link['target'] ?? '' ) ? ' target="_blank" rel="noopener"' : '';
-// Conditions only hide fields in the editor; switch and link text decide the output.
-$acme_show = easy_fields_get( 'show_button', $block ) && '' !== $acme_text && '' !== $acme_url;
+// Conditions only hide fields in the editor; switch and address decide the output.
+$acme_show = easy_fields_get( 'show_button', $block ) && '' !== $acme_url;
 ?>
 <div <?php echo get_block_wrapper_attributes(); ?>>
 	<h2><?php echo esc_html( (string) easy_fields_get( 'title', $block ) ); ?></h2>

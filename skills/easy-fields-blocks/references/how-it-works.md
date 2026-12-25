@@ -31,7 +31,7 @@ Each field is one option named `<post_id>_<field>`, with a reference option `_<p
 | When | What runs |
 |---|---|
 | Block render | core's schema, then the type's cleaning in `easy_fields_get()` |
-| Post meta write | the type's sanitizer; over REST also `required`, `validate` and the type's refusal text |
+| Post meta write | the type's sanitizer, and a value it refuses leaves the stored one as it is; over REST also `required`, `validate` and the type's refusal text |
 | Options write | `required`, `validate`, then the sanitizer |
 | On request | `wp easy-fields check` (definitions), `--content` (stored values) |
 

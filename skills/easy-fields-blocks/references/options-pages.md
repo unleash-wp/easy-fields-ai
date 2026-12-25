@@ -28,6 +28,8 @@ add_action(
 
 - `menu_slug` takes letters, digits, `_` and `-`. The page needs `manage_options` unless you set another `capability`.
 - Also possible: `menu_title`, `parent_slug`, `icon_url`, `position`, `post_id`, `autoload`.
+- Group many fields with `tab`. `'placement' => 'left'` puts the tabs beside the fields.
+- A save stores only the fields that changed, and never writes over an option that another plugin stored.
 - Values are stored as `<post_id>_<field>`. The default `post_id` is `options`, so `phone` is `options_phone`.
 
 Read where you print, and escape:
@@ -77,6 +79,8 @@ if ( is_wp_error( $saved ) ) {
 }
 ```
 
-It returns `true` or a `WP_Error`. It asks for no capability, so never pass it a visitor's input unchecked.
+Over a connection the same is `easy-fields/get-options-values` and `easy-fields/update-options-values` with the slug as `page`: they need the `capability` of the page, `dry_run` checks first, and `rejected` names what was not saved.
+
+`easy_fields_update_option()` returns `true` or a `WP_Error`. It asks for no capability, so never pass it a visitor's input unchecked.
 
 A page with another `post_id`: `easy_fields_get_option( 'phone', 'footer' )` and `easy_fields_update_option( 'phone', $value, 'footer' )`.

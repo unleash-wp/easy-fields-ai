@@ -1,6 +1,6 @@
 # Field types
 
-Every field is `'name' => array( 'type' => ..., 'label' => ..., ... )`. All types also take `default`, `help`, `required` (locks saving in the editor; on post fields and options also checked on the server) and `conditions`. `toolbar` adds a block toolbar button. `validate` (a callable) works on post fields and options only. `translate` is for Polylang.
+Every field is `'name' => array( 'type' => ..., 'label' => ..., ... )`. All types also take `default`, `help`, `required` (locks saving in the editor; on post fields and options also checked on the server) and `conditions`. A block field also takes `'edit_in' => 'sidebar'`, see `SKILL.md`. `toolbar` adds a block toolbar button. `validate` (a callable) works on post fields and options only. `translate` is for Polylang.
 
 `easy_fields_get()` reads from a block, a post or an option. "Stored" is what the block comment holds; post meta and options store numbers and booleans as text.
 
@@ -10,7 +10,7 @@ Every field is `'name' => array( 'type' => ..., 'label' => ..., ... )`. All type
 | `textarea` | text with line breaks; `'html' => true` gives it escaped, with `new_lines` applied | `rows`, `maxlength`, `new_lines` (`''`, `'br'` or `'wpautop'`) | `TextareaControl` |
 | `wysiwyg` | HTML through `wp_kses_post()`; `'html' => true` gives it formatted, print it with `wp_kses( $html, easy_fields_printed_html() )` | `tabs`, `toolbar`, `media_upload` | no Gutenberg component: the classic editor of WordPress (TinyMCE) |
 | `true_false` | `true` or `false` | `message` | `ToggleControl` |
-| `select`, `radio`, `button_group` | the value; `'html' => true` gives the escaped label | `choices` (`value => label`), `multiple` (select) | `SelectControl`; `FormTokenField` for `multiple`; `radio`: `RadioControl`; `button_group`: `ToggleGroupControl` |
+| `select`, `radio`, `button_group` | the value; `'html' => true` gives the escaped label | `choices` (`value => label`, or a function that returns it), `multiple` (select) | `SelectControl`; `FormTokenField` for `multiple`; `radio`: `RadioControl`; `button_group`: `ToggleGroupControl` |
 | `checkbox` | list of values; `'html' => true` gives the escaped labels joined by `, ` | `choices` | `CheckboxControl` |
 | `image` | `id`, `url`, `alt`, `width`, `height` or `null`; `'html' => true` gives the escaped `img` | `size`, `mime_types`, `alt_required` | `MediaUpload` and `MediaReplaceFlow` of `@wordpress/block-editor`, `Button` |
 | `file` | `id`, `url`, `filename`, `mime` or `null` | `mime_types` | `MediaUpload` of `@wordpress/block-editor`, `Card`, `Button` |
@@ -21,7 +21,7 @@ Every field is `'name' => array( 'type' => ..., 'label' => ..., ... )`. All type
 | `email`, `url`, `tel` | value or `null`; `'html' => true` gives a finished link with its text escaped, `''` when empty, print it with `wp_kses_post()`; `tel` with `'format' => 'number'` gives the number for your own `tel:` link | | `TextControl` |
 | `tab`, `accordion`, `message` | nothing, they group later fields | `label`, `message` | `TabPanel`, `PanelBody` for `accordion`, `Text` for `message` |
 
-Components come from `@wordpress/components` unless another package is named. A block with only `string`, `integer`, `number` and `boolean` fields is drawn by WordPress itself; inside Easy Fields' panels those four use `TextControl`, `NumberControl` or `RangeControl`, and `ToggleControl`.
+Components come from `@wordpress/components` unless another package is named. A block with only `string`, `integer`, `number` and `boolean` fields is drawn by WordPress itself; inside Easy Fields' panels, and always when the block sets an `edit_mode` other than `sidebar`, those four use `TextControl`, `NumberControl` or `RangeControl`, and `ToggleControl`.
 
 **A control of your own** (a custom type, see [functions.md](functions.md)): build it from `@wordpress/components`. Rebuild no input, button or popover that WordPress has.
 
@@ -29,7 +29,7 @@ Components come from `@wordpress/components` unless another package is named. A 
 
 Options: `enum`
 
-Core text field. Stored: string. Read: text, `''` when empty. `html`: escaped. With `enum` core shows a select; an entry outside it falls back to the default. Print with `esc_html()`.
+Core text field for one line of plain text: `easy_fields_get()` removes HTML tags and line breaks. For line breaks take `textarea`, for links or bold text `wysiwyg`. Stored: string. Read: text, `''` when empty. `html`: escaped. With `enum` core shows a select; an entry outside it falls back to the default. Print with `esc_html()`.
 
 ```php
 'title' => array( 'type' => 'string', 'label' => 'Title', 'default' => 'Hi', 'enum' => array( 'Hi', 'Bye' ) ),
@@ -39,7 +39,7 @@ Core text field. Stored: string. Read: text, `''` when empty. `html`: escaped. W
 
 Options: `enum`, `minimum`, `maximum`, `multipleOf`
 
-Core number field; with both `minimum` and `maximum` a slider with `multipleOf` as step. Stored: number (a number in post meta and options is text in the database). Read: `int` or `float`, `null` when empty. `html`: escaped text, `''` when empty. `0` is a value, so compare with `null`.
+Core number field; with both `minimum` and `maximum` a slider with `multipleOf` as step. Stored: number (a number in post meta and options is text in the database). Read: `int` or `float`, `null` when empty. `html`: escaped text, `''` when empty. `0` is a value, so compare with `null`. A number outside the limits is not written, the stored one stays.
 
 ```php
 'count' => array( 'type' => 'integer', 'label' => 'Count', 'minimum' => 1, 'maximum' => 10, 'multipleOf' => 1 ),
@@ -96,6 +96,22 @@ Options: `choices`, `allow_null`, `placeholder`, `multiple`
 'size' => array( 'type' => 'select', 'label' => 'Size', 'choices' => array( 's' => 'Small', 'l' => 'Large' ), 'allow_null' => true, 'placeholder' => 'Choose', 'multiple' => false ),
 ```
 
+**Choices from the database**, such as posts or terms: give `choices` a function instead of a list. This goes for `radio`, `button_group` and `checkbox` too.
+
+```php
+'people' => array(
+	'type'     => 'select',
+	'multiple' => true,
+	'label'    => 'People',
+	'choices'  => static fn() => wp_list_pluck( get_posts( array( 'post_type' => 'person', 'numberposts' => 200 ) ), 'post_title', 'ID' ),
+),
+```
+
+- Only a function written like this one runs. The name of a function as text, such as `'date'`, is never called.
+- Never put `get_posts()` straight into the array: a definition is read on every request, the function only where someone edits or writes, or when you ask for labels.
+- Return only entries editors may see. They appear in the editor and in the replies of the abilities.
+- On the page the list is not loaded, so a stored choice may be gone. Check it before you print: `get_post( (int) $id )` exists and its `post_status` is `publish`, or `get_term()` gives a `WP_Term`.
+
 ## `radio`, `button_group`
 
 Options: `choices`, `allow_null`
@@ -141,7 +157,7 @@ Media library file. Stored: attachment ID. Read: `id`, `url`, `filename`, `mime`
 
 Options: `with_title`, `appearance`
 
-Core link control. Stored: the address as string; with `with_title => true` an object `url`, `title`, `opensInNewTab` (an older string still reads). Read: the address or `null`; `format => array` gives `url`, `title`, `target`. `html`: a finished escaped link (`rel="noopener"` for a new tab), `''` when empty. `appearance`: `inline` or `button` in the editor. Print an address with `esc_url()`.
+Core link control. Stored: the address as string; with `with_title => true` an object `url`, `title`, `opensInNewTab` (an older string still reads). Read: the address or `null`; `format => array` gives `url`, `title`, `target`. `html`: a finished escaped link (`rel="noopener"` for a new tab), `''` when empty. `appearance`: `inline` or `button` in the editor. With `button` a chosen link is one row with its text and address, and a click opens its settings. It changes nothing on the page. Print an address with `esc_url()`.
 
 ```php
 'more' => array( 'type' => 'link', 'label' => 'Link', 'with_title' => true, 'appearance' => 'button' ),

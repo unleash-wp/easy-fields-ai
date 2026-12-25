@@ -52,6 +52,10 @@ To see that it worked, ask your assistant: "Which skills do you have for Easy Fi
 
 We tested Claude Code and Codex. The steps for Copilot, VS Code and Cursor follow their documentation.
 
+## A starter theme
+
+You do not need one. For a whole website from nothing, [Shaderbit](https://github.com/unleash-wp/shaderbit-dev) or [Kerbit](https://github.com/unleash-wp/kerbit-dev) saves work, and their README shows how to install them. Your own website and free community projects are free; websites for clients, paid products and SaaS need an Enterprise License, business@unleash-wp.com.
+
 ## Easy Fields with Composer
 
 Use this when you manage your site with Composer. Run this in the folder of your `composer.json`:

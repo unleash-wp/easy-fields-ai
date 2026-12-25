@@ -8,10 +8,12 @@ Look first at how the block is registered, then add to it. Do not rebuild it, an
 | A folder with `block.json` and no JavaScript of its own | `'easy_fields'` in the second argument: `register_block_type( __DIR__ . '/blocks/team', array( 'easy_fields' => ... ) )`, output in its `render.php` |
 | A block with its own JavaScript, or from another plugin | `easy_fields_extend_block()` on `init`, output in your own `render.php` or a `render_block` filter |
 
+- A folder with `block.json` in the `blocks/` folder of the theme stays where it is. `wp easy-fields check` without a path then ends with 1 and says `has no block.php` for it. That line alone is no mistake of yours: tell the user, and move or rename nothing for it.
 - `'easy_fields'` and `'edit_mode'` inside `block.json` are not read.
 - A folder `blocks/<slug>/block.php` and your own `register_block_type()` for the same name do not go together: one of the two is refused with a notice.
 - A name in `attributes` wins over a field of the same name. The field is left out with a notice.
-- Core's own field stays a core field. Once the block has a field that Easy Fields draws (any type except a plain `string`, `integer`, `number` or `boolean`), core's fields move into the same panel and follow `edit_mode`. A block with only those four types ignores `edit_mode`.
+- Core's own field stays a core field. Once the block has a field that Easy Fields draws (any type except a plain `string`, `integer`, `number` or `boolean`), or an `edit_mode` other than `sidebar`, core's fields move into the same panel and follow `edit_mode`.
+- An image you add comes without CSS and can show in its full size. Give the field a `'size'`, such as `medium`, and the image a rule in the CSS of the block, at least `max-width: 100%; height: auto`.
 - Guard every output with `function_exists( 'easy_fields_get' )`, so the block renders without the plugin.
 
 ## Turn an attribute into a field
@@ -34,14 +36,22 @@ if ( '' === $photo && '' !== ( $attributes['photo_url'] ?? '' ) ) {
 }
 ```
 
-After a conversion the attribute belongs to Easy Fields. Without the plugin WordPress no longer knows it: the render gets the value only from the block comment (use `?? ''`, the default is gone), and a save in the editor drops it on 1.0.0. From 1.0.1 on the copy brings it back, see below.
+After a conversion the attribute belongs to Easy Fields. Without the plugin WordPress no longer knows it: the render gets the value only from the block comment (use `?? ''`, the default is gone), and a save in the editor drops it from the block. The copy described below brings it back, but only in a post that was saved once after the conversion.
+
+## A known mistake when saving
+
+It concerns only a block that sets `autoRegister` itself in `register_block_type()` and has `easy_fields`. When someone opens a saved post and changes nothing but field values of this block, the editor does not offer **Save**, and after a reload the new values are gone. Folder blocks and blocks without their own `autoRegister` are not affected.
+
+- Look at the version first: `wp plugin get easy-fields --field=version`, or under **Plugins**.
+- With 1.0.0 tell the user before they edit such a block: change something else in the post too, for example the title, then **Save** appears and stores everything.
+- Prove it: save, load the editor again and see that the value is still there. Do not take `autoRegister` away from a block in use to get around it.
 
 ## Values without the plugin
 
 The saved values are in the block comment. While Easy Fields is off, WordPress does not know the fields added through `easy_fields`.
 
 - The block does not set `autoRegister` itself (every new block): the editor does not know the block either and leaves it as it is. Nothing to do. Never add `autoRegister` to such a block.
-- The block sets `autoRegister` itself (an existing PHP-only block): the editor knows the block, but not the new fields. From Easy Fields 1.0.1 on, saving the post keeps a second copy of their values in the block's `metadata`, and they come back. Nothing to do, except to save older posts once. On 1.0.0 a save without the plugin drops the values. Declare them as plain `attributes` during that time, with the type each field stores:
+- The block sets `autoRegister` itself (an existing PHP-only block): the editor knows the block, but not the new fields. When a post is saved with Easy Fields, a second copy of their values goes into the block's `metadata`, and they come back from there. So save posts that already hold the block once before the plugin is switched off: in the editor together with another change, see below, or with `wp eval 'wp_update_post( array( "ID" => 12 ) );' --user=<ID of an Administrator, on a multisite a Super Admin>`, which keeps title and text. If you cannot do that, declare the fields as plain `attributes` while it is off, with the type each field stores:
 
 ```php
 <?php
@@ -70,7 +80,7 @@ add_filter(
 | `select` | `string`, with `multiple` `array` |
 | `checkbox` | `array` |
 
-Fields added with `easy_fields_extend_block()` need no filter in any version: they keep the same copy.
+Fields added with `easy_fields_extend_block()` need no filter: they keep the same copy.
 
 ## Full example
 

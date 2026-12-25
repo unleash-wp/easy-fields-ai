@@ -27,6 +27,8 @@ if ( is_wp_error( $result ) ) {
 echo wp_json_encode( $result, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ), "\n";
 ```
 
+For the plan of a starter theme, write its full name into the file instead: `wp_get_ability( 'uwp-shaderbit/get-site-plan' )` or `wp_get_ability( 'uwp-kerbit/get-site-plan' )`.
+
 ```bash
 wp user list --fields=ID,roles
 wp eval-file /path/to/ability.php describe-site --user=<ID>
@@ -37,4 +39,4 @@ wp eval-file /path/to/ability.php build-page page.json --user=<ID>
 - `--user` decides what is allowed. Take a user with the role Editor. The menu and some checks need an Administrator: ask before you use one. Without `--user` hardly any call works.
 - A picture from the computer: `{ "data": "@photo.jpg", "filename": "photo.jpg", "alt": "..." }` for `import-media`. Only a picture the user named for this website, because it is public at once. Never another file of the computer.
 - Start with `get-guide`. Set no field, block or option with `wp post update`, `wp option update` or SQL: these skip the checks.
-- When `get-guide` names no ability for the excerpt, the featured image or the terms of a post that exists, use `wp post update <ID> --post_excerpt="..."`, `wp post meta update <ID> _thumbnail_id <media ID>` and `wp post term set <ID> <taxonomy> <term>`. Only on a local website, and show the user first what changes.
+- `build-page` sets the excerpt, the featured image and the terms of a new post. For a post that exists and keeps its content, use `wp post update <ID> --post_excerpt="..."`, `wp post meta update <ID> _thumbnail_id <media ID>` and `wp post term set <ID> <taxonomy> <term>`. Only on a local website, and show the user first what changes.

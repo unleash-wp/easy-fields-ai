@@ -1,5 +1,7 @@
 # The look: colors, fonts, header and footer
 
+The site runs Shaderbit or Kerbit? Then [starter-themes.md](starter-themes.md) comes first. Those themes have all of this already, with their own names for colors and files.
+
 "Dark, warm, bold headlines" is decided by the theme, not by the pages. Show these points in the plan and wait for the yes.
 
 ## Without access to the theme files
@@ -23,8 +25,8 @@ wp-content/themes/<slug>/parts/header.html
 wp-content/themes/<slug>/parts/footer.html
 wp-content/themes/<slug>/templates/page.html
 wp-content/themes/<slug>/templates/page-no-title.html
-wp-content/themes/<slug>/functions.php     own blocks, unless they are in blocks/
-wp-content/themes/<slug>/blocks/<name>/    optional, one folder per own block: block.php, render.php
+wp-content/themes/<slug>/functions.php     PHP of the theme, no blocks
+wp-content/themes/<slug>/blocks/<name>/    one folder per own block: block.php, render.php
 ```
 
 `style.css`
@@ -132,7 +134,7 @@ An own font goes into `assets/fonts/` with a `fontFace` entry in `settings.typog
 <!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->
 ```
 
-`build-page` cannot choose a template. The user picks **Page No Title** under **Template** in the settings of such a page. Until then it has two `h1`.
+Give such a page the template with `"template": "page-no-title"` in `build-page`. `describe-site` lists the names under `templates`. For a page that exists the user picks **Page No Title** under **Template** in its settings. Until then it has two `h1`.
 
 Big photos, sections with a background and price lines are own blocks (skill `easy-fields-blocks`). For a block that spans the screen, the picture reaches both edges and the text stays in the column of the page:
 
