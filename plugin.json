@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "easy-fields",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "description": "Build WordPress blocks and whole websites with the Easy Fields plugin: real blocks, checked fields, pages the owner can edit without AI.",
   "author": {
     "name": "UnleashWP",
@@ -31,7 +31,7 @@
         ],
         "websiteURL": "https://www.unleash-wp.com/en/plugins/easy-fields/",
         "supportURL": "https://www.unleash-wp.com/en/contact/?topic=support",
-        "privacyPolicyURL": "https://www.unleash-wp.com/en/privacy-policy/",
+        "privacyPolicyURL": "https://github.com/unleash-wp/easy-fields-skills/blob/main/docs/privacy.md",
         "brandColor": "#162949",
         "brandColorDark": "#FFCD3A",
         "defaultPrompt": [
