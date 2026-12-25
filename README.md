@@ -20,7 +20,7 @@ You use another assistant? See [Codex, ChatGPT, Copilot, VS Code and Cursor](htt
 
 Now open the folder of your test site in your assistant and tell it what you want.
 
-For a whole website the assistant also connects to your site. That needs the plugin MCP Adapter and Node.js, and the assistant walks you through it. On a local site with WP-CLI the assistant works in the terminal and needs neither.
+For a whole website the assistant also connects to your site. That needs the plugin MCP Adapter. You set up the connection with our [quick start](https://support.unleash-wp.com/en/guides/easy-fields/ai-quick-start), and the assistant answers your questions. On a local site with WP-CLI the assistant works in the terminal and needs no connection.
 
 **Which model?** For a whole website or a landing page in Claude Code we recommend the current Claude Opus. With another model, look more closely at the design before you go on.
 
@@ -44,7 +44,7 @@ three benefits, a price table, questions and answers. Clean and modern, and it m
 **A whole website from a starter theme**
 
 ```text
-Build the website of my joinery with the starter theme Shaderbit. Read its AGENTS.md first.
+Build the website of my joinery with the starter theme Shaderbit.
 Ask me for facts you do not have, and show me your plan before you change anything.
 ```
 

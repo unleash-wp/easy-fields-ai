@@ -8,7 +8,7 @@ The short way for Claude Code is in the [README](../README.md). This page has th
 - The plugin [Easy Fields](https://www.unleash-wp.com/en/plugins/easy-fields/) on that site, installed and activated
 - One of the assistants on this page
 - For blocks: [WP-CLI](https://wp-cli.org), so the assistant can check its work
-- For a website without code: also the plugin [MCP Adapter](https://wordpress.org/plugins/mcp-adapter/), Node.js and an assistant that runs on your computer. A site on your own computer works without them when your assistant has a terminal and WP-CLI. The skill helps you connect them, or follow the [quick start](https://support.unleash-wp.com/en/guides/easy-fields/ai-quick-start)
+- For a website without code: also the plugin [MCP Adapter](https://wordpress.org/plugins/mcp-adapter/), an assistant that runs on your computer and, for some of the ways to connect, Node.js. A site on your own computer works without the connection when your assistant has a terminal and WP-CLI. To connect the assistant to the site, follow the [quick start](https://support.unleash-wp.com/en/guides/easy-fields/ai-quick-start)
 
 ## Your assistant
 
