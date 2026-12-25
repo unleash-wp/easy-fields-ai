@@ -18,29 +18,13 @@ The short way for Claude Code is in the [README](../README.md). This page has th
 /plugin install easy-fields --marketplace unleash-wp/easy-fields-skills
 ```
 
-If your Claude Code does not know this command, update it with `claude update`.
+If your Claude Code does not know this command, it needs an update.
 
-**Codex**
+**Codex:** add the marketplace `unleash-wp/easy-fields-skills` from GitHub, then the plugin `easy-fields` of the marketplace `unleashwp`. The help of Codex shows the commands for plugins.
 
-```bash
-codex plugin marketplace add unleash-wp/easy-fields-skills
-```
+**ChatGPT:** in the desktop app, add the marketplace as for Codex, restart the app and choose Easy Fields from its plugin list. On the web and on the phone it does not work yet, because Easy Fields is not in the plugin directory of ChatGPT.
 
-```bash
-codex plugin add easy-fields@unleashwp
-```
-
-**ChatGPT:** in the desktop app, run the first Codex command above, restart the app and install Easy Fields from its plugin list. On the web and on the phone it does not work yet, because Easy Fields is not in the plugin directory of ChatGPT.
-
-**GitHub Copilot CLI**
-
-```bash
-copilot plugin marketplace add unleash-wp/easy-fields-skills
-```
-
-```bash
-copilot plugin install easy-fields@unleashwp
-```
+**GitHub Copilot CLI:** add the same marketplace and the same plugin. The help of Copilot shows the commands for plugins.
 
 **VS Code with Copilot:** open the Command Palette, choose **Chat: Install Plugin from Source** and enter `https://github.com/unleash-wp/easy-fields-skills`.
 
@@ -58,25 +42,7 @@ You do not need one. For a whole website from nothing, [Shaderbit](https://githu
 
 ## Easy Fields with Composer
 
-Use this when you manage your site with Composer. Run this in the folder of your `composer.json`:
-
-```bash
-composer config repositories.unleashwp '{"type": "composer", "url": "https://composer.unleash-wp.com/free", "only": ["unleashwp/*"]}'
-composer config allow-plugins.composer/installers true
-composer require composer/installers unleashwp/easy-fields
-```
-
-`only` lets this repository provide packages of UnleashWP and nothing else. `composer/installers` puts the plugin into `wp-content/plugins/easy-fields`. If your plugins are somewhere else, name the folder in `composer.json`:
-
-```json
-"extra": {
-	"installer-paths": {
-		"web/app/plugins/{$name}/": [ "type:wordpress-plugin" ]
-	}
-}
-```
-
-Then activate it under **Plugins**, or with `wp plugin activate easy-fields`.
+You manage your site with Composer? Follow [Easy Fields with Composer](https://support.unleash-wp.com/en/guides/quick-start/quick-start-composer#easy-fields-without-a-license-key) in our help.
 
 ## When something does not work
 
