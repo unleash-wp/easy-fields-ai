@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "easy-fields",
-  "version": "1.2.5",
+  "version": "1.2.6",
   "description": "Build WordPress blocks and whole websites with the Easy Fields plugin: real blocks, checked fields, pages the owner can edit without AI.",
   "author": {
     "name": "UnleashWP",
@@ -38,9 +38,7 @@
           "Build a website for my coffee bar with Easy Fields. Dark, warm, big photos, bold headlines. Show me your plan first.",
           "Make a team section with Easy Fields: photo, name, role and a link for each person.",
           "Add an image and a link to my existing block. Do not rebuild it, and keep what is in my posts."
-        ],
-        "composerIcon": "./assets/icon.png",
-        "logo": "./assets/icon.png"
+        ]
       }
     }
   }

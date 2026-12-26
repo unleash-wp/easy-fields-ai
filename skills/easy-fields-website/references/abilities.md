@@ -58,7 +58,7 @@ easy-fields/get-options-values    { "page": "site-settings" }
 easy-fields/update-options-values { "page": "site-settings", "values": { "phone": "1234" } }
 easy-fields/build-page            { "title": "About", "status": "draft", "blocks": [ { "name": "core/group", "inner": [ { "name": "core/heading", "values": { "content": "Hello" } } ] } ] }
 easy-fields/set-block-values      { "post_id": 12, "block": "acme/card", "position": 1, "values": { "title": "Hello" } }
-easy-fields/import-media          { "url": "https://example.org/a.jpg" }
+easy-fields/import-media          { "url": "<address of the picture>" }
 easy-fields/set-menu              { "name": "Main", "items": [ { "title": "Home", "url": "/" } ] }
 easy-fields/preview-page          { "post_id": 12 }
 easy-fields/check-content         { "limit": 50 }

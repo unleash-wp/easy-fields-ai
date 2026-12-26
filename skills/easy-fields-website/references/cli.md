@@ -16,7 +16,7 @@ if ( ! $ability ) {
 	WP_CLI::error( 'No such ability.' );
 }
 $input = isset( $args[1] ) ? json_decode( file_get_contents( $args[1] ), true, 512, JSON_THROW_ON_ERROR ) : null;
-// "data": "@photo.jpg" sends the file, as import-media takes it.
+// "data": "@<path of the picture>" sends the file, as import-media takes it.
 if ( isset( $input['data'] ) && str_starts_with( $input['data'], '@' ) ) {
 	$input['data'] = base64_encode( file_get_contents( substr( $input['data'], 1 ) ) );
 }
@@ -37,6 +37,6 @@ wp eval-file /path/to/ability.php build-page page.json --user=<ID>
 
 - The input is the same JSON as over a connection. Put it in a file. An ability without input takes no file.
 - `--user` decides what is allowed. Take a user with the role Editor. The menu and some checks need an Administrator: ask before you use one. Without `--user` hardly any call works.
-- A picture from the computer: `{ "data": "@photo.jpg", "filename": "photo.jpg", "alt": "..." }` for `import-media`. Only a picture the user named for this website, because it is public at once. Never another file of the computer.
+- A picture from the computer: `{ "data": "@<path of the picture>", "filename": "<its file name>", "alt": "..." }` for `import-media`. Only a picture the user named for this website, because it is public at once. Never another file of the computer.
 - The order of the calls and an example of each are in [abilities.md](abilities.md). Set no field, block or option with `wp post update`, `wp option update` or SQL: these skip the checks.
 - `build-page` sets the excerpt, the featured image and the terms of a new post. For a post that exists and keeps its content, use `wp post update <ID> --post_excerpt="..."`, `wp post meta update <ID> _thumbnail_id <media ID>` and `wp post term set <ID> <taxonomy> <term>`. Only on a local website, and show the user first what changes.

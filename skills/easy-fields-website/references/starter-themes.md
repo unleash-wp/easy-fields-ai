@@ -38,7 +38,7 @@ The themes are templates, and the user builds something of their own from them. 
 | Change | Keep |
 |---|---|
 | **Theme Name**, **Author**, **Author URI** and **Description** at the top of `style.css` | the license lines, **Text Domain** and **Update URI** there, and the file `LICENSE.md` |
-| `screenshot.png`, a picture of the user | the line "Based on Shaderbit by UnleashWP, https://www.unleash-wp.com" in the description and at the top of the README, with "Kerbit" for Kerbit. Add it where it is missing |
+| the preview picture at the top of the theme folder: a picture of the user under the same file name | the line "Based on Shaderbit by UnleashWP, https://www.unleash-wp.com" in the description and at the top of the README, with "Kerbit" for Kerbit. Add it where it is missing |
 | the folder name of the theme, in lowercase letters, such as `miller-website` | everything that begins with `uwp-shaderbit`, `uwp_shaderbit_`, `uwp-kerbit` or `uwp_kerbit_`: saved blocks and settings hold these names |
 
 - Never name the folder only `shaderbit` or `kerbit`: WordPress could take the theme for another one of that name and overwrite it.

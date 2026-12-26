@@ -15,12 +15,11 @@ Choosing an icon in a field needs Easy SVG Pro, a paid plugin. Without it the sa
 
 ```text
 assets/icons/
-  phone.svg
-  clock.svg
   manifest.json
+  one SVG file for each icon
 ```
 
-One file for each icon, the file name is the name of the icon. Easy SVG Pro reads `assets/icons` of the active theme and its child theme by itself. Only use drawings the project may use, and note their license in `manifest.json`. Open each file before you add it: no `<script>`, no `<foreignObject>`, no attribute that starts with `on`, no address outside the file. Anyone can open the file directly, and a script in it would run on the domain of the website.
+The file name without its ending is the name of the icon, such as `phone` or `clock`. Easy SVG Pro reads `assets/icons` of the active theme and its child theme by itself. Only use drawings the project may use, and note their license in `manifest.json`. Open each file before you add it: no `<script>`, no `<foreignObject>`, no attribute that starts with `on`, no address outside the file. Anyone can open the file directly, and a script in it would run on the domain of the website.
 
 ```json
 {
